@@ -1,0 +1,57 @@
+Industrial Building 3: Logistics Center
+-- Design 3 of 3 for Industrial district
+-- Logistics center with container stacking and storage
+
+[node3D IndustrialLogistics3]
+transform = Transform3D.IDENTITY
+name = "IndustrialLogistics3"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D StorageYards
+	extends Node3D
+	name = "StorageYards"
+	transform = Transform3D.IDENTITY
+	-- Container stacking areas
+	for i in range(3):
+		var yard = Node3D.new()
+		yard.name = "Yard%d" % i
+		transform = Transform3D(IDENTITY)
+		sub node3D ContainerStack
+			extends MeshInstance3D
+			name = "ContainerStack"
+			mesh = BoxMesh(size=Vector3(20, 15, 40))
+			material_override = $default_industrial_mat
+			transform = Transform3D(IDENTITY)
+		end
+	end
+end
+
+sub node3D OfficeSection
+	extends Node3D
+	name = "OfficeSection"
+	transform = Transform3D.IDENTITY
+	sub node3D OfficeMesh
+		extends MeshInstance3D
+		name = "OfficeMesh"
+		mesh = BoxMesh(size=Vector3(20, 10, 15))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D OfficeOnRoof
+		extends MeshInstance3D
+		name = "OfficeOnRoof"
+		mesh = BoxMesh(size=Vector3(35, 5, 30))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

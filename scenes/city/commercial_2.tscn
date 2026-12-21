@@ -1,0 +1,72 @@
+Commercial Building 2: Hotel with Facade Lighting
+-- Design 2 of 3 for Commercial district
+-- Hotel building with facade lighting strips and signage
+
+[node3D CommercialHotel2]
+transform = Transform3D.IDENTITY
+name = "CommercialHotel2"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D HotelTower
+	extends Node3D
+	name = "HotelTower"
+	transform = Transform3D.IDENTITY
+	-- Hotel tower with 15-20 floors
+	sub node3D Floors
+		extends Node3D
+		name = "Floors"
+		transform = Transform3D.IDENTITY
+		-- Each floor module
+		for i in range(12):
+			var floor = Node3D.new()
+			floor.name = "Floor%d" % i
+			transform = Transform3D(IDENTITY)
+			sub node3D FloorMesh
+				extends MeshInstance3D
+				name = "FloorMesh"
+				mesh = BoxMesh(size=Vector3(30, 3, 25))
+				material_override = $default_commercial_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+	end
+
+sub node3D FacadeLighting
+	extends Node3D
+	name = "FacadeLighting"
+	transform = Transform3D.IDENTITY
+	-- Vertical lighting strips on facade corners
+	sub node3D LightStrip1
+		extends MeshInstance3D
+		name = "LightStrip1"
+		mesh = BoxMesh(size=Vector3(0.5, 25, 30))
+		material_override = $default_commercial_mat
+		transform = Transform3D(IDENTITY)
+	end
+	sub node3D LightStrip2
+		extends MeshInstance3D
+		name = "LightStrip2"
+		mesh = BoxMesh(size=Vector3(0.5, 25, 30))
+		material_override = $default_commercial_mat
+		rotation_degrees = Vector3(0, 90, 0)
+		transform = Transform3D(IDENTITY)
+	end
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RooftopPool
+		extends MeshInstance3D
+		name = "RooftopPool"
+		mesh = BoxMesh(size=Vector3(35, 2, 25))
+		material_override = $default_commercial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

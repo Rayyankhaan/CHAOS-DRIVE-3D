@@ -1,0 +1,296 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/missions_overlay.gd" id="1_missions"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05, 0.08, 0.15, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.72, 1, 0.8)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.12, 0.2, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.24, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.48, 0.96, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.86, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_item"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.08, 0.12, 0.21, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.56, 0.88, 0.55)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.1, 0.14, 0.22, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(1, 0.8, 0.2, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="MissionsOverlay" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_missions")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.08, 0.78)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(720, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "ACTIVE MISSIONS"
+
+[node name="CoinsBadge" type="PanelContainer" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="CoinsLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow/CoinsBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="BtnClose" type="Button" parent="CenterBox/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "BACK"
+
+[node name="MissionsList" type="VBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MissionSlot0" type="PanelContainer" parent="CenterBox/Card/VBox/MissionsList"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_item")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopRow" type="HBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "Mission 1"
+
+[node name="RewardLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 18
+text = "+120 COINS"
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+show_percentage = false
+
+[node name="BottomRow" type="HBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox"]
+layout_mode = 2
+
+[node name="ProgLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.85, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "0 / 100"
+
+[node name="StatusLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot0/VBox/BottomRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "IN PROGRESS"
+
+[node name="MissionSlot1" type="PanelContainer" parent="CenterBox/Card/VBox/MissionsList"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_item")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopRow" type="HBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "Mission 2"
+
+[node name="RewardLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 18
+text = "+150 COINS"
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+show_percentage = false
+
+[node name="BottomRow" type="HBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox"]
+layout_mode = 2
+
+[node name="ProgLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.85, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "0 / 30"
+
+[node name="StatusLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot1/VBox/BottomRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "IN PROGRESS"
+
+[node name="MissionSlot2" type="PanelContainer" parent="CenterBox/Card/VBox/MissionsList"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_item")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopRow" type="HBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+text = "Mission 3"
+
+[node name="RewardLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 18
+text = "+140 COINS"
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+show_percentage = false
+
+[node name="BottomRow" type="HBoxContainer" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox"]
+layout_mode = 2
+
+[node name="ProgLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.85, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "0 / 5"
+
+[node name="StatusLabel" type="Label" parent="CenterBox/Card/VBox/MissionsList/MissionSlot2/VBox/BottomRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "IN PROGRESS"
+
+[node name="FooterRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnRotate" type="Button" parent="CenterBox/Card/VBox/FooterRow"]
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "ROTATE COMPLETED MISSIONS"

@@ -1,0 +1,63 @@
+Commercial Building 3: Retail Strip
+-- Design 3 of 3 for Commercial district
+-- Continuous retail storefronts with canopy
+
+[node3D CommercialRetail3]
+transform = Transform3D.IDENTITY
+name = "CommercialRetail3"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D RetailCanopy
+	extends Node3D
+	name = "RetailCanopy"
+	transform = Transform3D.IDENTITY
+	-- Continuous canopy over sidewalk
+	sub node3D CanopyRoof
+		extends MeshInstance3D
+		name = "CanopyRoof"
+		mesh = BoxMesh(size=Vector3(50, 3, 8)) -- spans 50m
+		material_override = $default_commercial_mat
+		transform = Transform3D(IDENTITY)
+	end
+	sub node3D CanopyPosts
+		extends Node3D
+	name = "CanopyPosts"
+	transform = Transform3D.IDENTITY
+	-- Supporting posts every 10m (visual only in prototype)
+	end
+end
+
+sub node3D Storefronts
+	extends Node3D
+	name = "Storefronts"
+	transform = Transform3D.IDENTITY
+	-- Individual retail storefronts
+	for i in range(8):
+		var store = Node3D.new()
+		store.name = "Store%d" % i
+		transform = Transform3D(IDENTITY)
+		sub node3D StoreMesh
+			extends MeshInstance3D
+			mesh = BoxMesh(size=Vector3(5, 8, 20))
+			material_override = $default_commercial_mat
+			transform = Transform3D(IDENTITY)
+		end
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RoofEquipment
+		extends MeshInstance3D
+		name = "RoofEquipment"
+		mesh = BoxMesh(size=Vector3(45, 3, 25))
+		material_override = $default_commercial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

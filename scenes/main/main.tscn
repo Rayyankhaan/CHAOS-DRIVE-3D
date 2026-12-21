@@ -1,0 +1,96 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/systems/save_manager.gd" id="2_save"]
+[ext_resource type="Script" path="res://scripts/systems/mission_manager.gd" id="3_missions"]
+[ext_resource type="Script" path="res://scripts/systems/daily_challenge_manager.gd" id="4_daily"]
+[ext_resource type="Script" path="res://scripts/systems/difficulty_director.gd" id="5_diff"]
+[ext_resource type="Script" path="res://scripts/environment/weather_controller.gd" id="6_weather"]
+[ext_resource type="Script" path="res://scripts/environment/road_manager.gd" id="7_road_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/environment/road_segment.tscn" id="8_road_seg"]
+[ext_resource type="Script" path="res://scripts/traffic/traffic_manager.gd" id="9_traffic_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/traffic/traffic_vehicle.tscn" id="10_traffic_veh"]
+[ext_resource type="Script" path="res://scripts/environment/obstacle_manager.gd" id="11_obs_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/environment/obstacle_item.tscn" id="12_obs_item"]
+[ext_resource type="Script" path="res://scripts/environment/coin_manager.gd" id="13_coin_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/environment/coin.tscn" id="14_coin"]
+[ext_resource type="Script" path="res://scripts/systems/event_director.gd" id="15_events"]
+[ext_resource type="PackedScene" path="res://scenes/environment/moving_barrier.tscn" id="16_moving"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_car.tscn" id="17_player"]
+[ext_resource type="Script" path="res://scripts/player/chase_camera.gd" id="18_camera"]
+[ext_resource type="Script" path="res://scripts/systems/score_manager.gd" id="19_score"]
+[ext_resource type="Script" path="res://scripts/systems/audio_manager.gd" id="20_audio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="21_hud"]
+[ext_resource type="Script" path="res://scripts/systems/city_generator.gd" id="22_city_gen"]
+
+[sub_resource type="Environment" id="23"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("23")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 24, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_bias = 0.04
+directional_shadow_mode = 1
+directional_shadow_max_distance = 95.0
+
+[node name="SaveManager" type="Node" parent="."]
+script = ExtResource("2_save")
+
+[node name="MissionManager" type="Node" parent="."]
+script = ExtResource("3_missions")
+
+[node name="DailyChallengeManager" type="Node" parent="."]
+script = ExtResource("4_daily")
+
+[node name="DifficultyDirector" type="Node" parent="."]
+script = ExtResource("5_diff")
+
+[node name="WeatherController" type="Node3D" parent="."]
+script = ExtResource("6_weather")
+
+[node name="RoadManager" type="Node3D" parent="."]
+script = ExtResource("7_road_mgr")
+segment_scene = ExtResource("8_road_seg")
+segment_count = 8
+
+[node name="TrafficManager" type="Node3D" parent="."]
+script = ExtResource("9_traffic_mgr")
+traffic_scene = ExtResource("10_traffic_veh")
+
+[node name="ObstacleManager" type="Node3D" parent="."]
+script = ExtResource("11_obs_mgr")
+obstacle_scene = ExtResource("12_obs_item")
+
+[node name="CoinManager" type="Node3D" parent="."]
+script = ExtResource("13_coin_mgr")
+coin_scene = ExtResource("14_coin")
+
+[node name="EventDirector" type="Node3D" parent="."]
+script = ExtResource("15_events")
+moving_barrier_scene = ExtResource("16_moving")
+
+[node name="PlayerCar" parent="." instance=ExtResource("17_player")]
+
+[node name="CityGenerator" type="Node3D" parent="."]
+script = ExtResource("22_city_gen")
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2.65, 6.6)
+far = 420.0
+script = ExtResource("18_camera")
+target_path = NodePath("../PlayerCar")
+
+[node name="ScoreManager" type="Node" parent="."]
+script = ExtResource("19_score")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("20_audio")
+
+[node name="HUD" parent="." instance=ExtResource("21_hud")]

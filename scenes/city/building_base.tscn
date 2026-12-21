@@ -1,0 +1,55 @@
+Building Base Scene - Chaos Drive 3D City Prototype
+-- Base building scene that can be customized per district
+-- Used by CityGenerator to instantiate buildings
+
+[node3D BuildingBase]
+transform = Transform3D.IDENTITY
+name = "BuildingBase"
+
+## Building Structure
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	-- Root pivot at building bottom center
+	transform = Transform3D.IDENTITY
+
+	sub node3D Mesh
+		extends MeshInstance3D
+		name = "Mesh"
+		-- Default box mesh; overridden per building design
+		transform = Transform3D.IDENTITY
+
+## Three Recognizable Designs are instantiated via scene instancing
+-- See city_generator.gd for which design is chosen per building
+
+## Shared Material Override (set from CityGenerator)
+-- Facade material applied from palette; varies per district
+
+## Design 1: Glass Skyscraper (Downtown)
+-- Used when district == downtown and design_idx == 0
+sub resource GlassTowerDesign
+	-- Mesh: tapered box with window cuts
+	-- In practice, CityGenerator uses MultiMesh for windows
+	-- This is a simplified base with material override
+	material_override = $default_downtown_mat
+end
+
+## Design 2: Commercial Mixed-Use (Commercial)
+sub resource CommercialMixedDesign
+	material_override = $default_commercial_mat
+end
+
+## Design 3: Residential Tower (Residential)
+sub resource ResidentialTowerDesign
+	material_override = $default_residential_mat
+end
+
+## Design 4: Industrial Warehouse (Industrial)
+sub resource IndustrialWarehouseDesign
+	material_override = $default_industrial_mat
+end
+
+## Design 5: Fuel Station (Highway)
+sub resource HighwayFuelDesign
+	material_override = $default_highway_mat
+end

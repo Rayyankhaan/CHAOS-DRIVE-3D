@@ -1,0 +1,44 @@
+Residential Building 2: Mid-Rise Apartment Block
+-- Design 2 of 3 for Residential district
+-- Lower building with townhouse-style layout
+
+[node3D ResidentialApartment2]
+transform = Transform3D.IDENTITY
+name = "ResidentialApartment2"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D TownhouseBlock
+	extends Node3D
+	name = "TownhouseBlock"
+	transform = Transform3D.IDENTITY
+	-- 6 townhouse units with shared facade
+	for i in range(6):
+		var unit = Node3D.new()
+		unit.name = "Unit%d" % i
+		transform = Transform3D(IDENTITY)
+		sub node3D UnitMesh
+			extends MeshInstance3D
+			name = "UnitMesh"
+			mesh = BoxMesh(size=Vector3(20, 15, 12))
+			material_override = $default_residential_mat
+			transform = Transform3D(IDENTITY)
+		end
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RooftopDeck
+		extends MeshInstance3D
+		name = "RooftopDeck"
+		mesh = BoxMesh(size=Vector3(40, 5, 20))
+		material_override = $default_residential_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

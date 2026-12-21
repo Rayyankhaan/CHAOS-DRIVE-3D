@@ -1,0 +1,525 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/garage_overlay.gd" id="1_garage"]
+[ext_resource type="Texture2D" path="res://assets/branding/chaos_drive_3d_logo.png" id="2_logo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.04, 0.07, 0.13, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.72, 1, 0.8)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.08, 0.12, 0.2, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.24, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rarity"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.2, 0.34, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.85, 1, 0.9)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.48, 0.96, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.86, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_idle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.13, 0.22, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.56, 0.86, 0.5)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.1, 0.14, 0.22, 0.9)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.18, 0.84, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_garage"]
+sky_top_color = Color(0.03, 0.05, 0.10, 1)
+sky_horizon_color = Color(0.72, 0.86, 1.0, 1)
+ground_bottom_color = Color(0.02, 0.03, 0.06, 1)
+ground_horizon_color = Color(0.16, 0.24, 0.36, 1)
+sun_angle_max = 22.0
+sun_curve = 0.035
+
+[sub_resource type="Sky" id="Sky_garage"]
+sky_material = SubResource("ProceduralSkyMaterial_garage")
+
+[sub_resource type="Environment" id="Environment_garage"]
+background_mode = 2
+sky = SubResource("Sky_garage")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.78
+reflected_light_source = 2
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.42
+
+[sub_resource type="World3D" id="World3D_garage"]
+environment = SubResource("Environment_garage")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pedestal"]
+top_radius = 3.2
+bottom_radius = 3.5
+height = 0.18
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pedestal"]
+albedo_color = Color(0.1, 0.14, 0.22, 1)
+metallic = 0.62
+roughness = 0.24
+
+[node name="GarageOverlay" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_garage")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.03, 0.07, 0.84)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(1140, 620)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "ULTIMATE GARAGE SHOWROOM"
+
+[node name="CollectionBadge" type="PanelContainer" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tab_idle")
+
+[node name="CollectionLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow/CollectionBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "CARS: 1 / 12"
+
+[node name="CoinsBadge" type="PanelContainer" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="CoinsLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow/CoinsBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_font_sizes/font_size = 19
+text = "0"
+
+[node name="BtnClose" type="Button" parent="CenterBox/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(96, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "BACK"
+
+[node name="SloganLabel" type="Label" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "PICK YOUR BEAST. BUILT FOR SPEED."
+
+[node name="MilestoneToast" type="Label" parent="CenterBox/Card/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.96, 0.62, 1)
+theme_override_font_sizes/font_size = 16
+text = "COLLECTION MILESTONE UNLOCKED!"
+horizontal_alignment = 1
+
+[node name="BodyRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="LeftCol" type="VBoxContainer" parent="CenterBox/Card/VBox/BodyRow"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PreviewFrame" type="PanelContainer" parent="CenterBox/Card/VBox/BodyRow/LeftCol"]
+custom_minimum_size = Vector2(490, 320)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame"]
+layout_mode = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer"]
+own_world_3d = true
+world_3d = SubResource("World3D_garage")
+handle_input_locally = false
+size = Vector2i(490, 320)
+render_target_update_mode = 0
+
+[node name="Stage" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport"]
+
+[node name="PreviewCam" type="Camera3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+transform = Transform3D(0.866025, -0.17101, 0.469846, 0, 0.939693, 0.34202, -0.5, -0.296198, 0.813798, 3.05, 2.35, 5.15)
+fov = 44.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+transform = Transform3D(0.766044, -0.492404, 0.413176, 0, 0.642788, 0.766044, -0.642788, -0.586824, 0.492404, 3, 6, 4)
+light_energy = 1.65
+
+[node name="RimLight" type="DirectionalLight3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+transform = Transform3D(-0.866025, 0.25, -0.433013, 0, 0.866025, 0.5, 0.5, 0.433013, -0.75, -3, 4, -4)
+light_color = Color(0.32, 0.78, 1, 1)
+light_energy = 1.25
+
+[node name="Pedestal" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+mesh = SubResource("CylinderMesh_pedestal")
+surface_material_override/0 = SubResource("StandardMaterial3D_pedestal")
+
+[node name="CarPivot" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="GlassMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="TrimMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="HeadlightMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="TaillightMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="SplitterMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="SpoilerMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="SkirtsMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="DiffuserMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="HoodMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="DecalMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="WheelFL" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="TireMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelFL"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelFL"]
+
+[node name="WheelFR" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="TireMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelFR"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelFR"]
+
+[node name="WheelRL" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="TireMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelRL"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelRL"]
+
+[node name="WheelRR" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot"]
+
+[node name="TireMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelRR"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="CenterBox/Card/VBox/BodyRow/LeftCol/PreviewFrame/SubViewportContainer/PreviewViewport/Stage/CarPivot/WheelRR"]
+
+[node name="NameRow" type="HBoxContainer" parent="CenterBox/Card/VBox/BodyRow/LeftCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CarNameLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "APEX BLUE"
+
+[node name="RarityBadge" type="PanelContainer" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NameRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rarity")
+
+[node name="RarityLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NameRow/RarityBadge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "COMMON"
+
+[node name="CarTagLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/LeftCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.82, 0.98, 1)
+theme_override_font_sizes/font_size = 14
+text = "Balanced Arcade Sports Coupe"
+
+[node name="NavActionRow" type="HBoxContainer" parent="CenterBox/Card/VBox/BodyRow/LeftCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnPrev" type="Button" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NavActionRow"]
+custom_minimum_size = Vector2(78, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_idle")
+text = "◀"
+
+[node name="CarIndexLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NavActionRow"]
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "1 / 12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnNext" type="Button" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NavActionRow"]
+custom_minimum_size = Vector2(78, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_idle")
+text = "▶"
+
+[node name="BtnAction" type="Button" parent="CenterBox/Card/VBox/BodyRow/LeftCol/NavActionRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "SELECTED"
+
+[node name="RightCol" type="VBoxContainer" parent="CenterBox/Card/VBox/BodyRow"]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TabBar" type="HBoxContainer" parent="CenterBox/Card/VBox/BodyRow/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabStats" type="Button" parent="CenterBox/Card/VBox/BodyRow/RightCol/TabBar"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "STATS"
+
+[node name="TabPaint" type="Button" parent="CenterBox/Card/VBox/BodyRow/RightCol/TabBar"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_idle")
+text = "PAINT"
+
+[node name="TabRims" type="Button" parent="CenterBox/Card/VBox/BodyRow/RightCol/TabBar"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_idle")
+text = "WHEELS"
+
+[node name="TabBody" type="Button" parent="CenterBox/Card/VBox/BodyRow/RightCol/TabBar"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_idle")
+text = "BODY"
+
+[node name="TabUpgrade" type="Button" parent="CenterBox/Card/VBox/BodyRow/RightCol/TabBar"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tab_idle")
+text = "UPGRADE"
+
+[node name="StatsView" type="VBoxContainer" parent="CenterBox/Card/VBox/BodyRow/RightCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 7
+
+[node name="StatusLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.94, 0.62, 1)
+theme_override_font_sizes/font_size = 16
+text = "EQUIPPED"
+
+[node name="SpeedLbl" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "TOP SPEED"
+
+[node name="SpeedBar" type="ProgressBar" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 70.0
+show_percentage = false
+
+[node name="AccelLbl" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "ACCELERATION"
+
+[node name="AccelBar" type="ProgressBar" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 68.0
+show_percentage = false
+
+[node name="HandlingLbl" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "HANDLING"
+
+[node name="HandlingBar" type="ProgressBar" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 75.0
+show_percentage = false
+
+[node name="NitroLbl" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "NITRO SYSTEM"
+
+[node name="NitroBar" type="ProgressBar" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 65.0
+show_percentage = false
+
+[node name="DurabilityLbl" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "DURABILITY"
+
+[node name="DurabilityBar" type="ProgressBar" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 45.0
+show_percentage = false
+
+[node name="MilestonesHeader" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.34, 1)
+theme_override_font_sizes/font_size = 14
+text = "COLLECTION MILESTONES"
+
+[node name="MilestonesLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/RightCol/StatsView"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.76, 0.86, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "• 3 Cars: +350 Coins\n• 5 Cars: +600 Coins\n• 8 Cars: +1,000 Coins\n• 12 Cars: +2,500 Coins"
+
+[node name="ListScroll" type="ScrollContainer" parent="CenterBox/Card/VBox/BodyRow/RightCol"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListBox" type="VBoxContainer" parent="CenterBox/Card/VBox/BodyRow/RightCol/ListScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

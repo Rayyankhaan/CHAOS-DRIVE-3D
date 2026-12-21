@@ -1,0 +1,80 @@
+Residential Building 1: Apartment Tower with Balconies
+-- Design 1 of 3 for Residential district
+-- Modern apartment tower with alternating full/Juliet balconies
+
+[node3D ResidentialApartment1]
+transform = Transform3D.IDENTITY
+name = "ResidentialApartment1"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D Tower
+	extends Node3D
+	name = "Tower"
+	transform = Transform3D.IDENTITY
+	-- 12 floors with balcony variation
+	sub node3D Floors
+		extends Node3D
+		name = "Floors"
+		transform = Transform3D.IDENTITY
+		for i in range(12):
+			var floorNode = Node3D.new()
+			floorNode.name = "Floor%d" % i
+			transform = Transform3D(IDENTITY)
+			sub node3D FloorMesh
+				extends MeshInstance3D
+				name = "FloorMesh"
+				mesh = BoxMesh(size=Vector3(30, 3, 25))
+				material_override = $default_residential_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+	end
+
+sub node3D Balconies
+	extends Node3D
+	name = "Balconies"
+	transform = Transform3D.IDENTITY
+	-- Alternating full and Juliet balconies per floor
+	for i in range(12):
+		var isFullBalcony = i % 2 == 0
+		var bNode = Node3D.new()
+		bNode.name = "Balcony%d" % i
+		transform = Transform3D(IDENTITY)
+		if isFullBalcony:
+			sub node3D BalconyMesh
+				extends MeshInstance3D
+				name = "BalconyFull"
+				mesh = BoxMesh(size=Vector3(10, 2.5, 6))
+				material_override = $default_residential_mat
+				transform = Transform3D(IDENTITY)
+			end
+		else:
+			sub node3D BalconyMesh
+				extends MeshInstance3D
+				name = "BalconyJuliet"
+				mesh = BoxMesh(size=Vector3(10, 1, 4))
+				material_override = $default_residential_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+		bNode.add_child(/* appropriate balcony mesh */)
+		Balconies.add_child(bNode)
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RooftopGarden
+		extends MeshInstance3D
+		name = "RooftopGarden"
+		mesh = BoxMesh(size=Vector3(35, 5, 25))
+		material_override = $default_residential_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

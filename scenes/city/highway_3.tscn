@@ -1,0 +1,44 @@
+Highway Building 3: Fast Food Outlet
+-- Design 3 of 3 for Highway district
+-- Fast food outlet with drive-thru orientation
+
+[node3D HighwayFastFood3]
+transform = Transform3D.IDENTITY
+name = "HighwayFastFood3"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D FastFoodBody
+	extends Node3D
+	name = "FastFoodBody"
+	transform = Transform3D.IDENTITY
+	sub node3D OrderBox
+		extends MeshInstance3D
+		name = "OrderBox"
+		mesh = BoxMesh(size=Vector3(25, 8, 15))
+		material_override = $default_highway_mat
+		transform = Transform3D(IDENTITY)
+	end
+	sub node3D DriveThruLane
+		extends Node3D
+		name = "DriveThruLane"
+		transform = Transform3D.IDENTITY
+		-- Visual marker for drive-thru path
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RooftopSign
+		extends MeshInstance3D
+		name = "RooftopSign"
+		mesh = BoxMesh(size=Vector3(30, 3, 15))
+		material_override = $default_highway_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

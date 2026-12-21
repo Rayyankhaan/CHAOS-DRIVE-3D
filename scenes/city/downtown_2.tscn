@@ -1,0 +1,82 @@
+Downtown Building 2: Mixed-Use Tower
+-- Design 2 of 3 for Downtown district
+-- Mixed-use: ground-floor retail + residential tower above
+
+[node3D DowntownSkyscraper2]
+transform = Transform3D.IDENTITY
+name = "DowntownSkyscraper2"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D Podium
+	extends Node3D
+	name = "Podium"
+	transform = Transform3D.IDENTITY
+	-- Ground floor retail section
+	sub node3D Retail
+		extends MeshInstance3D
+		name = "Retail"
+		mesh = BoxMesh(size=Vector3(25, 10, 20))
+		material_override = $default_downtown_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D TowerAbove
+	extends Node3D
+	name = "TowerAbove"
+	transform = Transform3D.IDENTITY
+	-- Tower rising above podium
+	sub node3D TowerSections
+		extends Node3D
+		name = "TowerSections"
+		transform = Transform3D.IDENTITY
+		
+		sub node3D MiddleSection
+			extends Node3D
+			name = "MiddleSection"
+			transform = Transform3D(IDENTITY)
+			sub node3D MeshMiddle
+				extends MeshInstance3D
+				mesh = BoxMesh(size=Vector3(20, 25, 20))
+				material_override = $default_downtown_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+		
+		sub node3D TopSection
+			extends Node3D
+			name = "TopSection"
+			transform = Transform3D(IDENTITY)
+			sub node3D MeshTop
+				extends MeshInstance3D
+				mesh = BoxMesh(size=Vector3(15, 15, 15))
+				material_override = $default_downtown_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+	end
+end
+
+sub node3D Windows
+	extends Node3D
+	name = "Windows"
+	transform = Transform3D.IDENTITY
+	material_override = $default_downtown_mat
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RoofAccess
+		extends MeshInstance3D
+		name = "RoofAccess"
+		mesh = BoxMesh(size=Vector3(20, 3, 20))
+		material_override = $default_downtown_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

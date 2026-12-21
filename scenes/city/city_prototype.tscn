@@ -1,0 +1,201 @@
+City Prototype Scene - Godot 4.7.2
+-- City prototype for Chaos Drive 3D Upgrade 1 Phase 2C
+-- Standalone prototype; does NOT modify main.gd, player_car.gd, or any existing systems
+
+[gd_scene format=3]
+
+[sub ressource BaseMaterial3D default_road_mat extends StandardMaterial3D]
+albedo_color = Color(0.1, 0.1, 0.1)
+transparency_f = 1.0
+cull_mode = CULL_MODE_BACK
+double_sided = true
+
+[sub resource ShaderMaterial default_skyline_shader]
+shader = Shader{}
+
+[sub resource ShaderMaterial downtown_low_mat]
+shader = Shader{}
+
+[sub resource ShaderMaterial downtown_mid_mat]
+shader = Shader{}
+
+[sub resource ShaderMaterial downtown_top_mat]
+shader = Shader{}
+
+[sub resource ShaderMaterial commercial_mat]
+shader = Shader{}
+
+[sub resource ShaderMaterial residential_mat]
+shader = Shader{}
+
+[sub resource ShaderMaterial industrial_mat]
+shader = Shader{}
+
+[sub resource ShaderMaterial highway_mat]
+shader = Shader{}
+
+[node3D CityPrototype]
+transform = Transform3D.IDENTITY
+name = "CityPrototype"
+
+## World Environment
+sub viewport WorldEnvironment
+clear_color = Color(0.45, 0.65, 0.85)
+ambient_light = Color(0.3, 0.3, 0.3)
+background_sky_mode = WORLD_SKY_CBG
+background_color = Color(0.8, 0.9, 1.0)
+background_gradient_direction = Vector2(0, -1)
+
+	sub shader_simple_env.sky_sun_position = Vector3(0.5, -0.5, 0.5)
+	sub shader_simple_env.sky_sun_energy = 5.0
+	sub shader_simple_env.sky_ground_contrast = 0.3
+	sub shader_simple_env.sky_ground_blue = Color(0.3, 0.5, 0.8)
+	sub shader_simple_env.sky_use_ray_marching = false
+	sub shader_simple_env.sky_mie_coefficient = 0.005
+	sub shader_simple_env.sky_rayleigh_coefficient = 0.015
+
+	sub shader_medium_env.sky_sun_position = Vector3(0.5, -0.5, 0.5)
+	sub shader_medium_env.sky_sun_energy = 5.0
+	sub shader_medium_env.sky_ground_contrast = 0.3
+	sub shader_medium_env.sky_ground_blue = Color(0.3, 0.5, 0.8)
+	sub shader_medium_env.sky_use_ray_marching = false
+	sub shader_medium_env.sky_mie_coefficient = 0.005
+	sub shader_medium_env.sky_rayleigh_coefficient = 0.015
+
+	sub shader_high_env.sky_sun_position = Vector3(0.5, -0.5, 0.5)
+	sub shader_high_env.sky_sun_energy = 5.0
+	sub shader_high_env.sky_ground_contrast = 0.3
+	sub shader_high_env.sky_ground_blue = Color(0.3, 0.5, 0.8)
+	sub shader_high_env.sky_use_ray_marching = false
+	sub shader_high_env.sky_mie_coefficient = 0.005
+	sub shader_high_env.sky_rayleigh_coefficient = 0.015
+
+[/sub]
+
+## City Generator
+sub node3D CityGenerator
+	extends Node3D
+	name = "CityGenerator"
+	-- Seed for deterministic building placement
+	seed = 12345
+	mode = GenerationMode.ACTIVE
+	chunk_distance = 200.0
+	building_density = 0.5
+	building_spacing = 6.0
+	road_width = 8.0
+	district_transition_distance = 150.0
+
+	-- Initialize with deterministic seed
+	_ready()
+[/sub]
+
+## Demonstration Road
+sub node3D DemoRoad
+	extends Node3D
+	name = "DemoRoad"
+	-- Local direction: +Z (prototype coordinate system)
+	-- Road runs along positive Z from origin
+	-- Centered at X=0
+
+	sub node3D RoadMesh
+		extends MeshInstance3D
+		-- Road surface: dark asphalt
+		material_override = $default_road_mat
+		
+		sub resource BoxMesh road_shape
+			size = Vector3(8.0, 0.1, 300.0)
+			material_override = $default_road_mat
+		
+		transform = Transform3D.IDENTITY
+		mesh = $road_shape
+	
+	transform = Transform3D.IDENTITY
+		position = Vector3(0, 0, 0)
+	
+[/sub]
+
+	sub node3D RoadCollision
+		extends CollisionShape3D
+		shape = BoxShape3D(size = Vector3(8.0, 0.1, 300.0) / 2)
+		transform = Transform3D.IDENTITY
+	
+[/sub]
+
+## City Chunks with Buildings
+sub node3D CityChunks
+	extends Node3D
+	name = "CityChunks"
+	-- Building chunks will be spawned here by CityGenerator script
+	-- Each chunk contains buildings on both sides of road
+
+[/sub]
+
+## Lighting
+sub node3D SunLight
+	extends Light3D
+	name = "SunLight"
+	energy = 3.0
+	position = Vector3(10, 5, -10)
+	rotation_degrees = Vector3(60, 0, 0)
+	-- Realistic daylight simulation for metropolitan environment
+	cast_shadows = true
+	shadow_distance = 100.0
+	shadow_energy_bias = 0.1
+	shadow_normal_bias = 0.5
+
+sub node3D SkyIndirect
+	extends WorldEnvironment
+	name = "SkyIndirect"
+	-- Minimal ambient for city prototype
+	ambient_light = Color(0.4, 0.45, 0.55)
+    bg_color = Color(0.85, 0.9, 1.0)
+    
+	sub shader_medium_env
+		environment = ref:../../..
+	
+[/sub]
+
+sub node3D HelipadLight
+	extends Light3D
+	name = "HelipadLight"
+	energy = 1.0
+	position = Vector3(0, 2, 50)
+	rotation_degrees = Vector3(90, 0, 0)
+	cast_shadows = false
+	
+
+## City District Indicator (debug)
+sub node3D DistrictLabel
+	extends RichTextLabel
+	name = "DistrictLabel"
+	text = "District: Downtown (seed: 12345)"
+	position = Vector3(0, 5, -250)
+	
+[/sub]
+
+## Save/Load Debug
+sub node3D DebugInfo
+	extends Node3D
+	name = "DebugInfo"
+	position = Vector3(0, 0, -280)
+	
+	sub label_distance
+		extends Label
+		name = "DistanceLabel"
+		text = "World Distance: 0.0m"
+		position = Vector3(0, 0, 0)
+	
+	sub label_chunks
+		extends Label
+		name = "ChunksLabel"
+		text = "Active Chunks: 0"
+		position = Vector3(0, 0, -20)
+	
+	sub label_seed
+		extends Label
+		name = "SeedLabel"
+		text = "Seed: 12345 (deterministic)"
+		position = Vector3(0, 0, -40)
+[/sub]
+
+[/sub]

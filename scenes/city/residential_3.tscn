@@ -1,0 +1,70 @@
+Residential Building 3: Luxury Tower with Terrace
+-- Design 3 of 3 for Residential district
+-- High-end residential tower with penthouse terrace
+
+[node3D ResidentialApartment3]
+transform = Transform3D.IDENTITY
+name = "ResidentialApartment3"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D LuxuryTower
+	extends Node3D
+	name = "LuxuryTower"
+	transform = Transform3D.IDENTITY
+	-- 20 floors with premium finish
+	sub node3D Floors
+		extends Node3D
+		name = "Floors"
+		transform = Transform3D.IDENTITY
+		for i in range(20):
+			var floorNode = Node3D.new()
+			floorNode.name = "Floor%d" % i
+			transform = Transform3D(IDENTITY)
+			sub node3D FloorMesh
+				extends MeshInstance3D
+				name = "FloorMesh"
+				mesh = BoxMesh(size=Vector3(35, 3, 28))
+				material_override = $default_residential_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+	end
+
+sub node3D Penthouse
+	extends Node3D
+	name = "Penthouse"
+	transform = Transform3D.IDENTITY
+	-- Top-floor penthouse with terrace
+	sub node3D Terrace
+		extends MeshInstance3D
+		name = "Terrace"
+		mesh = BoxMesh(size=Vector3(40, 3, 28))
+		material_override = $default_residential_mat
+		transform = Transform3D(IDENTITY)
+		rotation_degrees = Vector3(0, 0, 0)
+	end
+	sub node3D PenthouseWindows
+		extends MeshInstance3D
+		name = "PenthouseWindows"
+		mesh = BoxMesh(size=Vector3(35, 5, 28))
+		material_override = $default_residential_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RooftopPoolSolar
+		extends MeshInstance3D
+		name = "RooftopPoolSolar"
+		mesh = BoxMesh(size=Vector3(40, 3, 28))
+		material_override = $default_residential_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

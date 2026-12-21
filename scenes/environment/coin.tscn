@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/coin.gd" id="1_coin"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_coin"]
+radius = 1.05
+
+[node name="Coin" type="Area3D"]
+collision_layer = 8
+collision_mask = 1
+monitorable = false
+script = ExtResource("1_coin")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_coin")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="DiscMesh" type="MeshInstance3D" parent="VisualPivot"]
+cast_shadow = 0
+
+[node name="BoltMesh" type="MeshInstance3D" parent="VisualPivot"]
+cast_shadow = 0

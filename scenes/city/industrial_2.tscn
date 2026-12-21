@@ -1,0 +1,55 @@
+Industrial Building 2: Factory with Monitor Roof
+-- Design 2 of 3 for Industrial district
+-- Factory with production sections and roof monitor
+
+[node3D IndustrialFactory2]
+transform = Transform3D.IDENTITY
+name = "IndustrialFactory2"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D FactoryBody
+	extends Node3D
+	name = "FactoryBody"
+	transform = Transform3D.IDENTITY
+	sub node3D FactorySections
+		extends Node3D
+		name = "FactorySections"
+		transform = Transform3D.IDENTITY
+		for i in range(4):
+			var section = Node3D.new()
+			section.name = "Section%d" % i
+			transform = Transform3D(IDENTITY)
+			sub node3D SectionMesh
+				extends MeshInstance3D
+				name = "SectionMesh"
+				mesh = BoxMesh(size=Vector3(40, 15, 30))
+				material_override = $default_industrial_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+	end
+end
+
+sub node3D RoofMonitor
+	extends Node3D
+	name = "RoofMonitor"
+	transform = Transform3D.IDENTITY
+	sub node3D MonitorTop
+		extends MeshInstance3D
+		name = "MonitorTop"
+		mesh = BoxMesh(size=Vector3(50, 8, 35))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+	sub node3D MonitorWindows
+		extends MeshInstance3D
+		name = "MonitorWindows"
+		mesh = BoxMesh(size=Vector3(45, 5, 30))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

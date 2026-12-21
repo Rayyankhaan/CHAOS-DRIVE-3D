@@ -1,0 +1,68 @@
+Industrial Building 1: Large Warehouse
+-- Design 1 of 3 for Industrial district
+-- Single-story warehouse with loading docks
+
+[node3D IndustrialWarehouse1]
+transform = Transform3D.IDENTITY
+name = "IndustrialWarehouse1"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D MainBody
+	extends Node3D
+	name = "MainBody"
+	transform = Transform3D.IDENTITY
+	sub node3D WarehouseMesh
+		extends MeshInstance3D
+		name = "WarehouseMesh"
+		mesh = BoxMesh(size=Vector3(80, 12, 30))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D LoadingDocks
+	extends Node3D
+	name = "LoadingDocks"
+	transform = Transform3D.IDENTITY
+	-- Loading bays on one long side
+	sub node3D Dock1
+		extends MeshInstance3D
+		name = "Dock1"
+		mesh = BoxMesh(size=Vector3(12, 5, 8))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+	sub node3D Dock2
+		extends MeshInstance3D
+		name = "Dock2"
+		mesh = BoxMesh(size=Vector3(12, 5, 8))
+		transform3d = Transform3D.IDENTITY
+		rotation_degrees = Vector3(0, 90, 0)
+	end
+	end
+end
+
+sub node3D RoofEquipment
+	extends Node3D
+	name = "RoofEquipment"
+	transform = Transform3D.IDENTITY
+	sub node3D HVAC1
+		extends MeshInstance3D
+		name = "HVAC1"
+		mesh = BoxMesh(size=Vector3(8, 4, 4))
+		material_override = $default_industrial_mat
+		transform = Transform3D(IDENTITY)
+	end
+	sub node3D HVAC2
+		extends MeshInstance3D
+		name = "HVAC2"
+		mesh = BoxMesh(size=Vector3(8, 4, 4))
+		transform3d = Transform3D(IDENTITY)
+		rotation_degrees = Vector3(0, 90, 0)
+	end
+	end
+end

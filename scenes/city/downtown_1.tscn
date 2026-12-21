@@ -1,0 +1,93 @@
+Downtown Building 1: Glass Skyscraper
+-- Design 1 of 3 for Downtown district
+-- Premium glass tower with central core, curtain wall facade
+
+[node3D DowntownSkyscraper1]
+transform = Transform3D.IDENTITY
+name = "DowntownSkyscraper1"
+
+## Building Base
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+	sub node3D Core
+		extends Node3D
+		name = "Core"
+		transform = Transform3D.IDENTITY
+
+	sub node3D Facade
+		extends Node3D
+		name = "Facade"
+		transform = Transform3D.IDENTITY
+
+## Tower Structure (tapered)
+sub node3D Tower
+	extends Node3D
+	name = "Tower"
+	transform = Transform3D.IDENTITY
+
+	-- Tapered sections
+	sub node3D Section1
+		extends Node3D
+		name = "Section1"
+		transform = Transform3D(IDENTITY)
+		-- Ground section: full width
+		sub node3D Mesh1
+			extends MeshInstance3D
+			mesh = BoxMesh(size=Vector3(25, 30, 25))
+			material_override = $default_downtown_mat
+			transform = Transform3D(IDENTITY)
+		end
+
+	sub node3D Section2
+		extends Node3D
+		name = "Section2"
+		transform = Transform3D(IDENTITY)
+		-- Tapered middle: narrower
+		sub node3D Mesh2
+			extends MeshInstance3D
+			mesh = BoxMesh(size=Vector3(20, 25, 20))
+			material_override = $default_downtown_mat
+			transform = Transform3D(IDENTITY)
+		end
+
+	sub node3D Section3
+		extends Node3D
+		name = "Section3"
+		transform = Transform3D(IDENTITY)
+		-- Top section: even narrower
+		sub node3D Mesh3
+			extends MeshInstance3D
+			mesh = BoxMesh(size=Vector3(15, 20, 15))
+			material_override = $default_downtown_mat
+			transform = Transform3D(IDENTITY)
+		end
+	end
+
+## Window facade (procedural; CityGenerator installs MultiMesh)
+sub node3D Windows
+	extends Node3D
+	name = "Windows"
+	transform = Transform3D.IDENTITY
+	-- CityGenerator replaces this with MultiMeshInstance3D for window panels
+	-- Placeholder: just a note that windows go here
+	material_override = $default_downtown_mat
+end
+
+## Roof
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D(IDENTITY)
+
+	sub node3D RoofPeak
+		extends MeshInstance3D
+		name = "RoofPeak"
+		mesh = BoxMesh(size=Vector3(18, 5, 18))
+		material_override = $default_downtown_mat
+		rotation_degrees = Vector3(0, 0, 0)
+		transform = Transform3D(IDENTITY)
+	end
+end

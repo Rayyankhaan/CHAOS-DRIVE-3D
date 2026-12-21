@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=2]
+
+[subresource DefaultMaterial3D]
+albedo_color = Color(0.35, 0.5, 0.65)
+transmission = 0.6
+metal_roughness = 0.1
+anisotropy = 0.0
+fresnel = 0.8

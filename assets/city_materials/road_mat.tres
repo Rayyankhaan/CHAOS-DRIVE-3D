@@ -1,0 +1,10 @@
+Road Material - Dark Asphalt
+-- Used for demonstration road in city prototype
+
+[node3D RoadMaterial]
+albedo_color = Color(0.12, 0.12, 0.12)
+transmission = 0.0
+fresnel = 0.1
+metal_roughness = 0.3
+anisotropy = 0.0
+\end{default}

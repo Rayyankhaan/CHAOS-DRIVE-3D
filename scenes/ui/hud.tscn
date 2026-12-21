@@ -1,0 +1,1161 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/touch_pad_button.gd" id="2_touchpad"]
+[ext_resource type="Script" path="res://scripts/ui/speed_lines.gd" id="3_speedlines"]
+[ext_resource type="PackedScene" path="res://scenes/ui/garage_overlay.tscn" id="4_garage"]
+[ext_resource type="PackedScene" path="res://scenes/ui/missions_overlay.tscn" id="5_missions"]
+[ext_resource type="PackedScene" path="res://scenes/ui/environment_selector.tscn" id="6_envsel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_overlay.tscn" id="7_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_overlay.tscn" id="8_tutorial"]
+[ext_resource type="Texture2D" path="res://assets/branding/chaos_drive_3d_logo.png" id="9_logo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.06, 0.07, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.14, 0.18, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nearmiss"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.04, 0.06, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.22, 0.24, 1.0)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 30.0
+content_margin_bottom = 24.0
+bg_color = Color(0.05, 0.05, 0.06, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.14, 0.18, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(0.85, 0.12, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0, 0.5, 0.5, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.12, 0.14, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.57, 0.62, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.04, 0.04, 0.06, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.95, 0.14, 0.18, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nitro_fill"]
+bg_color = Color(0.08, 0.72, 1.0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mission_done"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.42, 0.26, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.24, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shield"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.26, 0.44, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.88, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_daily"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.06, 0.06, 0.08, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.18, 0.2, 0.82)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_achievement"]
+content_margin_left = 26.0
+content_margin_top = 12.0
+content_margin_right = 26.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.09, 0.18, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.85, 0.25, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="SpeedLines" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_speedlines")
+
+[node name="GameplayRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="PanelContainer" parent="GameplayRoot"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 264.0
+offset_bottom = 132.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameplayRoot/TopLeft"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="ScoreRow" type="HBoxContainer" parent="GameplayRoot/TopLeft/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ScoreTitle" type="Label" parent="GameplayRoot/TopLeft/VBox/ScoreRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.8, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "SCORE"
+
+[node name="ScoreValue" type="Label" parent="GameplayRoot/TopLeft/VBox/ScoreRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestRow" type="HBoxContainer" parent="GameplayRoot/TopLeft/VBox"]
+layout_mode = 2
+
+[node name="BestTitle" type="Label" parent="GameplayRoot/TopLeft/VBox/BestRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.78, 0.25, 1)
+theme_override_font_sizes/font_size = 14
+text = "BEST"
+
+[node name="BestValue" type="Label" parent="GameplayRoot/TopLeft/VBox/BestRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 2
+
+[node name="CoinsRow" type="HBoxContainer" parent="GameplayRoot/TopLeft/VBox"]
+layout_mode = 2
+
+[node name="CoinTitle" type="Label" parent="GameplayRoot/TopLeft/VBox/CoinsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "COINS"
+
+[node name="CoinValue" type="Label" parent="GameplayRoot/TopLeft/VBox/CoinsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.38, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+
+[node name="ShieldBadge" type="PanelContainer" parent="GameplayRoot"]
+visible = false
+layout_mode = 0
+offset_left = 24.0
+offset_top = 140.0
+offset_right = 154.0
+offset_bottom = 176.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_shield")
+
+[node name="ShieldLabel" type="Label" parent="GameplayRoot/ShieldBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "SHIELD x1"
+horizontal_alignment = 1
+
+[node name="TopCenter" type="PanelContainer" parent="GameplayRoot"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -115.0
+offset_top = 18.0
+offset_right = 115.0
+offset_bottom = 96.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameplayRoot/TopCenter"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ZoneTag" type="Label" parent="GameplayRoot/TopCenter/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.82, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "METRO RUSH"
+horizontal_alignment = 1
+
+[node name="DistanceValue" type="Label" parent="GameplayRoot/TopCenter/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "0 m"
+horizontal_alignment = 1
+
+[node name="MissionMini" type="PanelContainer" parent="GameplayRoot"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -350.0
+offset_top = 18.0
+offset_right = -98.0
+offset_bottom = 86.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameplayRoot/MissionMini"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="GameplayRoot/MissionMini/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Drive 1,000 m"
+text_overrun_behavior = 3
+
+[node name="ProgLabel" type="Label" parent="GameplayRoot/MissionMini/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_font_sizes/font_size = 16
+text = "0 / 1000"
+
+[node name="PauseButton" type="Button" parent="GameplayRoot"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -86.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = 82.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_panel")
+text = "II"
+
+[node name="NearMissBanner" type="PanelContainer" parent="GameplayRoot"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 112.0
+offset_right = 170.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nearmiss")
+
+[node name="NearMissLabel" type="Label" parent="GameplayRoot/NearMissBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "+100 NEAR MISS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinPopupLabel" type="Label" parent="GameplayRoot"]
+visible = false
+layout_mode = 0
+offset_left = 284.0
+offset_top = 74.0
+offset_right = 410.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "+1 COIN"
+
+[node name="MissionCompleteBanner" type="PanelContainer" parent="GameplayRoot"]
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 170.0
+offset_right = 260.0
+offset_bottom = 216.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mission_done")
+
+[node name="Label" type="Label" parent="GameplayRoot/MissionCompleteBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.72, 1)
+theme_override_font_sizes/font_size = 18
+text = "MISSION COMPLETE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedPanel" type="PanelContainer" parent="GameplayRoot"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -132.0
+offset_right = 120.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GameplayRoot/SpeedPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="SpeedRow" type="HBoxContainer" parent="GameplayRoot/SpeedPanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="SpeedValue" type="Label" parent="GameplayRoot/SpeedPanel/VBox/SpeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "86"
+
+[node name="SpeedUnit" type="Label" parent="GameplayRoot/SpeedPanel/VBox/SpeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.82, 0.98, 1)
+theme_override_font_sizes/font_size = 14
+text = " KM/H"
+vertical_alignment = 2
+
+[node name="SpeedBar" type="ProgressBar" parent="GameplayRoot/SpeedPanel/VBox"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+value = 35.0
+show_percentage = false
+
+[node name="NitroRow" type="VBoxContainer" parent="GameplayRoot/SpeedPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NitroStateLabel" type="Label" parent="GameplayRoot/SpeedPanel/VBox/NitroRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "READY (SHIFT)"
+horizontal_alignment = 1
+
+[node name="NitroBar" type="ProgressBar" parent="GameplayRoot/SpeedPanel/VBox/NitroRow"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nitro_fill")
+value = 40.0
+show_percentage = false
+
+[node name="TouchControls" type="Control" parent="GameplayRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftCluster" type="Control" parent="GameplayRoot/TouchControls"]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -304.0
+offset_right = 340.0
+offset_bottom = -44.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnSteerLeft" type="Control" parent="GameplayRoot/TouchControls/LeftCluster"]
+layout_mode = 0
+offset_top = 128.0
+offset_right = 132.0
+offset_bottom = 256.0
+script = ExtResource("2_touchpad")
+label_text = "◀"
+accent_color = Color(0.22, 0.74, 1, 1)
+
+[node name="BtnSteerRight" type="Control" parent="GameplayRoot/TouchControls/LeftCluster"]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 128.0
+offset_right = 284.0
+offset_bottom = 256.0
+script = ExtResource("2_touchpad")
+label_text = "▶"
+accent_color = Color(0.22, 0.74, 1, 1)
+
+[node name="RightCluster" type="Control" parent="GameplayRoot/TouchControls"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -332.0
+offset_top = -304.0
+offset_right = -48.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnNitro" type="Control" parent="GameplayRoot/TouchControls/RightCluster"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 6.0
+offset_right = 246.0
+offset_bottom = 94.0
+script = ExtResource("2_touchpad")
+label_text = "NITRO"
+accent_color = Color(0.24, 0.94, 1, 1)
+
+[node name="BtnDrift" type="Control" parent="GameplayRoot/TouchControls/RightCluster"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 108.0
+offset_bottom = 94.0
+script = ExtResource("2_touchpad")
+label_text = "DRIFT"
+accent_color = Color(1, 0.65, 0.18, 1)
+
+[node name="BtnHorn" type="Control" parent="GameplayRoot/TouchControls/LeftCluster"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 108.0
+offset_bottom = 94.0
+script = ExtResource("2_touchpad")
+label_text = "HORN"
+accent_color = Color(0.95, 0.86, 0.25, 1)
+
+[node name="BtnBrake" type="Control" parent="GameplayRoot/TouchControls/RightCluster"]
+layout_mode = 0
+offset_top = 124.0
+offset_right = 108.0
+offset_bottom = 234.0
+script = ExtResource("2_touchpad")
+label_text = "BRAKE"
+accent_color = Color(0.98, 0.28, 0.24, 1)
+
+[node name="BtnGas" type="Control" parent="GameplayRoot/TouchControls/RightCluster"]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 106.0
+offset_right = 246.0
+offset_bottom = 238.0
+script = ExtResource("2_touchpad")
+label_text = "GAS"
+accent_color = Color(0.14, 0.9, 0.56, 1)
+
+[node name="StartOverlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dimmer" type="ColorRect" parent="StartOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.09, 0.16)
+
+[node name="TopBand" type="HBoxContainer" parent="StartOverlay"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 26.0
+offset_top = 18.0
+offset_right = -26.0
+offset_bottom = 190.0
+grow_horizontal = 2
+theme_override_constants/separation = 18
+
+[node name="BrandCard" type="PanelContainer" parent="StartOverlay/TopBand"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="StartOverlay/TopBand/BrandCard"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.06, 0.14, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+text = "CHAOS DRIVE 3D"
+
+[node name="SloganLabel" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.2, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "RULE THE ROAD."
+
+[node name="SubtitleLabel" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 16
+text = "NO LIMITS. ONLY VELOCITY."
+
+[node name="StatsRow" type="HBoxContainer" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TopSpeedValue" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "-- KM/H"
+horizontal_alignment = 1
+
+[node name="DistanceValue" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "-- m"
+horizontal_alignment = 1
+
+[node name="NitroValue" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "NITRO: --"
+horizontal_alignment = 1
+
+[node name="CarInfoRow" type="HBoxContainer" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SelectedCarLabel" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox/CarInfoRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "CAR: APEX BLUE"
+
+[node name="MenuCoinsLabel" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox/CarInfoRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+text = "COINS: 0"
+horizontal_alignment = 2
+
+[node name="BestStatsLabel" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.36, 1)
+theme_override_font_sizes/font_size = 14
+text = "BEST SCORE: 0   |   BEST DISTANCE: 0 m"
+
+[node name="PlayerStatsLabel" type="Label" parent="StartOverlay/TopBand/BrandCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.82, 0.95, 1)
+theme_override_font_sizes/font_size = 12
+text = "RUNS: 0   |   NEAR MISSES: 0   |   DAILIES: 0"
+
+[node name="DailyPanel" type="PanelContainer" parent="StartOverlay/TopBand"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_daily")
+
+[node name="VBox" type="VBoxContainer" parent="StartOverlay/TopBand/DailyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TopRow" type="HBoxContainer" parent="StartOverlay/TopBand/DailyPanel/VBox"]
+layout_mode = 2
+
+[node name="DailyHeader" type="Label" parent="StartOverlay/TopBand/DailyPanel/VBox/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 12
+text = "TODAY'S CHALLENGE AWAITS"
+
+[node name="DailyTitle" type="Label" parent="StartOverlay/TopBand/DailyPanel/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "DAILY: Drive 1500 m"
+autowrap_mode = 2
+
+[node name="DailyReward" type="Label" parent="StartOverlay/TopBand/DailyPanel/VBox/TopRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_font_sizes/font_size = 15
+text = "+300 COINS"
+
+[node name="BottomRow" type="HBoxContainer" parent="StartOverlay/TopBand/DailyPanel/VBox"]
+layout_mode = 2
+
+[node name="DailyProg" type="Label" parent="StartOverlay/TopBand/DailyPanel/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "0 / 1500"
+
+[node name="DailyTimer" type="Label" parent="StartOverlay/TopBand/DailyPanel/VBox/BottomRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.92, 1)
+theme_override_font_sizes/font_size = 12
+text = "NEXT: 12:00:00"
+
+[node name="BottomDock" type="PanelContainer" parent="StartOverlay"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -170.0
+offset_right = -40.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="StartOverlay/BottomDock"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActionBar" type="HBoxContainer" parent="StartOverlay/BottomDock/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnDrive" type="Button" parent="StartOverlay/BottomDock/VBox/ActionBar"]
+custom_minimum_size = Vector2(260, 58)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "START YOUR ENGINE"
+
+[node name="BtnWorlds" type="Button" parent="StartOverlay/BottomDock/VBox/ActionBar"]
+custom_minimum_size = Vector2(130, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "WORLDS"
+
+[node name="BtnGarage" type="Button" parent="StartOverlay/BottomDock/VBox/ActionBar"]
+custom_minimum_size = Vector2(130, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "GARAGE"
+
+[node name="BtnMissions" type="Button" parent="StartOverlay/BottomDock/VBox/ActionBar"]
+custom_minimum_size = Vector2(140, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "MISSIONS"
+
+[node name="BtnSettings" type="Button" parent="StartOverlay/BottomDock/VBox/ActionBar"]
+custom_minimum_size = Vector2(130, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "SETTINGS"
+
+[node name="ControlsHint" type="Label" parent="StartOverlay/BottomDock/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.84, 0.94, 1)
+theme_override_font_sizes/font_size = 13
+text = "READY FOR THE RIDE?   |   A/D or Arrows: Steer   |   W/S: Gas/Brake   |   Shift: Nitro   |   Esc: Pause"
+horizontal_alignment = 1
+
+[node name="PauseOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dimmer" type="ColorRect" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.04, 0.09, 0.68)
+
+[node name="CenterBox" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="PauseOverlay/CenterBox"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="PauseMissionsLabel" type="Label" parent="PauseOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "• Missions loading..."
+
+[node name="BtnResume" type="Button" parent="PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "RESUME"
+
+[node name="BtnRestart" type="Button" parent="PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_panel")
+text = "RESTART RUN"
+
+[node name="BtnMute" type="Button" parent="PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_panel")
+text = "SOUND: ON"
+
+[node name="BtnMainMenu" type="Button" parent="PauseOverlay/CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_panel")
+text = "MAIN MENU"
+
+[node name="GameOverOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.02, 0.04, 0.72)
+
+[node name="CenterBox" type="CenterContainer" parent="GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="GameOverOverlay/CenterBox"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="GameOverOverlay/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.34, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.02, 0.05, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 34
+text = "THE ROAD WON THIS TIME."
+horizontal_alignment = 1
+
+[node name="GameOverSubLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "YOUR NEXT RECORD IS WAITING."
+horizontal_alignment = 1
+
+[node name="NewRecordBadge" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 19
+text = "★ NEW PERSONAL RECORD! ★"
+horizontal_alignment = 1
+
+[node name="StatsGrid" type="GridContainer" parent="GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="DistLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 1)
+theme_override_font_sizes/font_size = 18
+text = "DISTANCE"
+
+[node name="DistVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0 m"
+horizontal_alignment = 2
+
+[node name="BestDistLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.78, 0.32, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST DISTANCE"
+
+[node name="BestDistVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "0 m"
+horizontal_alignment = 2
+
+[node name="ScoreLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 1)
+theme_override_font_sizes/font_size = 18
+text = "FINAL SCORE"
+
+[node name="ScoreVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestScoreLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.78, 0.32, 1)
+theme_override_font_sizes/font_size = 16
+text = "BEST SCORE"
+
+[node name="BestScoreVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+
+[node name="NearMissLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.8, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+text = "NEAR MISSES"
+
+[node name="NearMissVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+
+[node name="RunCoinsLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 16
+text = "COINS EARNED"
+
+[node name="RunCoinsVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.36, 1)
+theme_override_font_sizes/font_size = 18
+text = "+0"
+horizontal_alignment = 2
+
+[node name="TotalCoinsLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 16
+text = "TOTAL COINS"
+
+[node name="TotalCoinsVal" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.36, 1)
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 2
+
+[node name="GameOverMissionsLabel" type="Label" parent="GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.86, 0.98, 1)
+theme_override_font_sizes/font_size = 13
+text = "MISSION PROGRESS"
+horizontal_alignment = 1
+
+[node name="ActionRow" type="HBoxContainer" parent="GameOverOverlay/CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnRestartRun" type="Button" parent="GameOverOverlay/CenterBox/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+text = "TRY AGAIN"
+
+[node name="BtnGoGarage" type="Button" parent="GameOverOverlay/CenterBox/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(130, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "GARAGE"
+
+[node name="BtnGoMenu" type="Button" parent="GameOverOverlay/CenterBox/Card/VBox/ActionRow"]
+custom_minimum_size = Vector2(150, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+text = "MAIN MENU"
+
+[node name="CountdownOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CountdownOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -140.0
+offset_right = 360.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="CountdownWorldLabel" type="Label" parent="CountdownOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.88, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.12, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+text = "METRO RUSH"
+horizontal_alignment = 1
+
+[node name="CountdownSloganLabel" type="Label" parent="CountdownOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.9, 0.66, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.12, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 17
+text = "\"THE CITY NEVER SLEEPS.\""
+horizontal_alignment = 1
+
+[node name="CountdownNumber" type="Label" parent="CountdownOverlay/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.18, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 112
+text = "3"
+horizontal_alignment = 1
+
+[node name="AchievementBanner" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 24.0
+offset_right = 280.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_achievement")
+
+[node name="VBox" type="VBoxContainer" parent="AchievementBanner"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="AchTitle" type="Label" parent="AchievementBanner/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.28, 1)
+theme_override_font_sizes/font_size = 21
+text = "NEW RECORD!"
+horizontal_alignment = 1
+
+[node name="AchSub" type="Label" parent="AchievementBanner/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "PERSONAL BEST"
+horizontal_alignment = 1
+
+[node name="GarageOverlay" parent="." instance=ExtResource("4_garage")]
+
+[node name="MissionsOverlay" parent="." instance=ExtResource("5_missions")]
+
+[node name="EnvironmentSelector" parent="." instance=ExtResource("6_envsel")]
+
+[node name="SettingsOverlay" parent="." instance=ExtResource("7_settings")]
+
+[node name="TutorialOverlay" parent="." instance=ExtResource("8_tutorial")]

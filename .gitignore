@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Local secrets and signing credentials
+export_credentials.cfg
+**/export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.pfx
+.env
+.env.*
+
+# Generated build output
+/android/
+
+.gitignore.backup
+.gitattributes.backup
+
+.idea/

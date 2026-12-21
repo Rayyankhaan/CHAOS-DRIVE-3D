@@ -1,0 +1,68 @@
+Downtown Building 3: Residential Tower with Balconies
+-- Design 3 of 3 for Downtown district
+-- Residential tower with alternating balcony designs
+
+[node3D DowntownSkyscraper3]
+transform = Transform3D.IDENTITY
+name = "DowntownSkyscraper3"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D ResidentialTower
+	extends Node3D
+	name = "ResidentialTower"
+	transform = Transform3D.IDENTITY
+
+	-- Alternating balcony sections
+	for i in range(10):
+		var section = Node3D.new()
+		section.name = "BalconySection%d" % i
+		section.transform = Transform3D(IDENTITY)
+		
+		-- Full balcony on one side, Juliet on other alternate
+		var is_full_balcony = i % 2 == 0
+		if is_full_balcony:
+			-- Full balcony extending from building
+			sub node3D BalconyFull
+				extends MeshInstance3D
+				name = "BalconyFull"
+				mesh = BoxMesh(size=Vector3(8, 3, 6)) -- protruding balcony
+				material_override = $default_downtown_mat
+				transform = Transform3D(IDENTITY)
+			end
+		else:
+			-- Juliet balcony (indented)
+			sub node3D BalconyJuliet
+				extends MeshInstance3D
+				name = "BalconyJuliet"
+				mesh = BoxMesh(size=Vector3(8, 1, 4)) -- recessed balcony
+				material_override = $default_downtown_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+		section.add_child(/* the balcony node */)
+	end
+end
+
+sub node3D Windows
+	extends Node3D
+	name = "Windows"
+	transform = Transform3D.IDENTITY
+	material_override = $default_downtown_mat
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RoopTerrace
+		extends MeshInstance3D
+		name = "RooftopTerrace"
+		mesh = BoxMesh(size=Vector3(22, 5, 15))
+		material_override = $default_downtown_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

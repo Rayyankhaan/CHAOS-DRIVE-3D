@@ -1,0 +1,62 @@
+Commercial Building 1: Shopping Mall
+-- Design 1 of 3 for Commercial district
+-- Shopping mall with atrium, continuous storefronts
+
+[node3D CommercialMall1]
+transform = Transform3D.IDENTITY
+name = "CommercialMall1"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D Podium
+	extends Node3D
+	name = "Podium"
+	transform = Transform3D.IDENTITY
+	-- Ground floor retail strip
+	sub node3D RetailStrips
+		extends Node3D
+		name = "RetailStrips"
+		transform = Transform3D.IDENTITY
+		sub node3D Mesh1
+			extends MeshInstance3D
+			mesh = BoxMesh(size=Vector3(40, 8, 30))
+			material_override = $default_commercial_mat
+			transform = Transform3D(IDENTITY)
+		end
+	end
+
+sub node3D Atrium
+	extends Node3D
+	name = "Atrium"
+	transform = Transform3D.IDENTITY
+	sub node3D AtriumGlass
+		extends MeshInstance3D
+		name = "AtriumGlass"
+		mesh = BoxMesh(size=Vector3(30, 20, 5))
+		material_override = $default_commercial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RoofEquipment
+		extends MeshInstance3D
+		name = "RoofEquipment"
+		mesh = BoxMesh(size=Vector3(35, 3, 25))
+		material_override = $default_commercial_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D Signage
+	extends Node3D
+	name = "Signage"
+	transform = Transform3D.IDENTITY
+	material_override = $default_commercial_mat
+end

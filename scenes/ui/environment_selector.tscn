@@ -1,0 +1,254 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/environment_selector.gd" id="1_envsel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 26.0
+content_margin_top = 22.0
+content_margin_right = 26.0
+content_margin_bottom = 22.0
+bg_color = Color(0.05, 0.08, 0.15, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.72, 1, 0.8)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.12, 0.2, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0.24, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.48, 0.96, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.86, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_preview"]
+sky_top_color = Color(0.14, 0.42, 0.82, 1)
+sky_horizon_color = Color(0.72, 0.84, 0.96, 1)
+
+[sub_resource type="Sky" id="Sky_preview"]
+sky_material = SubResource("ProceduralSkyMaterial_preview")
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 2
+sky = SubResource("Sky_preview")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.72
+tonemap_mode = 3
+glow_enabled = true
+fog_enabled = true
+fog_density = 0.005
+
+[sub_resource type="World3D" id="World3D_env_preview"]
+environment = SubResource("Environment_preview")
+
+[node name="EnvironmentSelector" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_envsel")
+
+[node name="Dimmer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.08, 0.8)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(920, 530)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "SELECT ENVIRONMENT"
+
+[node name="CoinsBadge" type="PanelContainer" parent="CenterBox/Card/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="CoinsLabel" type="Label" parent="CenterBox/Card/VBox/HeaderRow/CoinsBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="BtnClose" type="Button" parent="CenterBox/Card/VBox/HeaderRow"]
+custom_minimum_size = Vector2(100, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "BACK"
+
+[node name="SloganLabel" type="Label" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "FIVE WORLDS. ZERO LIMITS. CHOOSE YOUR BATTLEFIELD."
+
+[node name="BodyRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PreviewFrame" type="PanelContainer" parent="CenterBox/Card/VBox/BodyRow"]
+custom_minimum_size = Vector2(480, 340)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame"]
+layout_mode = 2
+stretch = true
+
+[node name="PreviewViewport" type="SubViewport" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame/SubViewportContainer"]
+own_world_3d = true
+world_3d = SubResource("World3D_env_preview")
+handle_input_locally = false
+size = Vector2i(480, 340)
+render_target_update_mode = 0
+
+[node name="Stage" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame/SubViewportContainer/PreviewViewport"]
+
+[node name="PreviewWorldEnv" type="WorldEnvironment" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+environment = SubResource("Environment_preview")
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+transform = Transform3D(0.866025, -0.321394, 0.383022, 0, 0.766044, 0.642788, -0.5, -0.55667, 0.663414, 0, 20, 0)
+
+[node name="PreviewCam" type="Camera3D" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 7.5, 22)
+far = 220.0
+
+[node name="DioramaPivot" type="Node3D" parent="CenterBox/Card/VBox/BodyRow/PreviewFrame/SubViewportContainer/PreviewViewport/Stage"]
+
+[node name="InfoCol" type="VBoxContainer" parent="CenterBox/Card/VBox/BodyRow"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WorldNameLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.74, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "METRO RUSH"
+
+[node name="WorldSloganLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 15
+text = "\"THE CITY NEVER SLEEPS.\""
+autowrap_mode = 3
+
+[node name="DifficultyLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.34, 1)
+theme_override_font_sizes/font_size = 16
+text = "DIFFICULTY: 1 / 5 EASY"
+
+[node name="DescLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.8, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "Description..."
+autowrap_mode = 3
+
+[node name="BestDistLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "BEST DISTANCE: 0 m"
+
+[node name="StatusLabel" type="Label" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.94, 0.62, 1)
+theme_override_font_sizes/font_size = 17
+text = "SELECTED WORLD"
+
+[node name="BtnAction" type="Button" parent="CenterBox/Card/VBox/BodyRow/InfoCol"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "SELECTED"
+
+[node name="NavRow" type="HBoxContainer" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 28
+
+[node name="BtnPrev" type="Button" parent="CenterBox/Card/VBox/NavRow"]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "◀  PREV"
+
+[node name="WorldIndexLabel" type="Label" parent="CenterBox/Card/VBox/NavRow"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "1 / 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnNext" type="Button" parent="CenterBox/Card/VBox/NavRow"]
+custom_minimum_size = Vector2(120, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "NEXT  ▶"

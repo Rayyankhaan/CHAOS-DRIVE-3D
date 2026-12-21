@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/traffic/traffic_vehicle.gd" id="1_traffic_script"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_default"]
+size = Vector3(1.78, 1.15, 4.25)
+
+[node name="TrafficVehicle" type="AnimatableBody3D" groups=["traffic"]]
+collision_layer = 2
+collision_mask = 0
+sync_to_physics = false
+script = ExtResource("1_traffic_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+shape = SubResource("BoxShape3D_default")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="Visuals"]
+
+[node name="GlassMesh" type="MeshInstance3D" parent="Visuals"]
+
+[node name="TrimMesh" type="MeshInstance3D" parent="Visuals"]
+
+[node name="HeadlightMesh" type="MeshInstance3D" parent="Visuals"]
+
+[node name="TaillightMesh" type="MeshInstance3D" parent="Visuals"]
+
+[node name="Wheels" type="Node3D" parent="Visuals"]
+
+[node name="WheelFL" type="Node3D" parent="Visuals/Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.34, -1.4)
+
+[node name="TireMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelFL"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelFL"]
+
+[node name="WheelFR" type="Node3D" parent="Visuals/Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.34, -1.4)
+
+[node name="TireMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelFR"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelFR"]
+
+[node name="WheelRL" type="Node3D" parent="Visuals/Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.34, 1.24)
+
+[node name="TireMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelRL"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelRL"]
+
+[node name="WheelRR" type="Node3D" parent="Visuals/Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.34, 1.24)
+
+[node name="TireMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelRR"]
+
+[node name="RimMesh" type="MeshInstance3D" parent="Visuals/Wheels/WheelRR"]

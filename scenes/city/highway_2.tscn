@@ -1,0 +1,48 @@
+Highway Building 2: Rest Stop Restaurant
+-- Design 2 of 3 for Highway district
+-- Small 2-3 story rest stop restaurant
+
+[node3D HighwayRest2]
+transform = Transform3D.IDENTITY
+name = "HighwayRest2"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D RestaurantBody
+	extends Node3D
+	name = "RestaurantBody"
+	transform = Transform3D.IDENTITY
+	sub node3D RestaurantFloors
+		extends Node3D
+		name = "RestaurantFloors"
+		transform = Transform3D.IDENTITY
+		for i in range(3):
+			var floor = Node3D.new()
+			floor.name = "Floor%d" % i
+			transform = Transform3D(IDENTITY)
+			sub node3D FloorMesh
+				extends MeshInstance3D
+				name = "FloorMesh"
+				mesh = BoxMesh(size=Vector3(40, 3, 25))
+				material_override = $default_highway_mat
+				transform = Transform3D(IDENTITY)
+			end
+		end
+	end
+end
+
+sub node3D Roof
+	extends Node3D
+	name = "Roof"
+	transform = Transform3D.IDENTITY
+	sub node3D RooftopTerrace
+		extends MeshInstance3D
+		name = "RooftopTerrace"
+		mesh = BoxMesh(size=Vector3(45, 3, 30))
+		material_override = $default_highway_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

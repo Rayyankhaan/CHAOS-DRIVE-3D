@@ -1,0 +1,69 @@
+Highway Building 1: Fuel Station
+-- Design 1 of 3 for Highway district
+-- Fuel station with canopy, pumps, convenience store
+
+[node3D HighwayFuel1]
+transform = Transform3D.IDENTITY
+name = "HighwayFuel1"
+
+sub node3D Base
+	extends Node3D
+	name = "Base"
+	transform = Transform3D.IDENTITY
+
+sub node3D Canopy
+	extends Node3D
+	name = "Canopy"
+	transform = Transform3D.IDENTITY
+	sub node3D CanopyRoof
+		extends MeshInstance3D
+		name = "CanopyRoof"
+		mesh = BoxMesh(size=Vector3(20, 6, 30))
+		material_override = $default_highway_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D Pumps
+	extends Node3D
+	name = "Pumps"
+	transform = Transform3D.IDENTITY
+	for i in range(4):
+		var pump = Node3D.new()
+		pump.name = "Pump%d" % i
+		transform = Transform3D(IDENTITY)
+		sub node3D PumpPost
+			extends MeshInstance3D
+			name = "PumpPost"
+			mesh = CylinderShape3D(radius = 0.3, height = 3)
+			material_override = $default_highway_mat
+			transform = Transform3D(IDENTITY)
+		end
+	end
+end
+
+sub node3D ConvenienceStore
+	extends Node3D
+	name = "ConvenienceStore"
+	transform = Transform3D.IDENTITY
+	sub node3D StoreMesh
+		extends MeshInstance3D
+		name = "StoreMesh"
+		mesh = BoxMesh(size=Vector3(15, 8, 10))
+		material_override = $default_highway_mat
+		transform = Transform3D(IDENTITY)
+	end
+end
+
+sub node3D PylonSign
+	extends Node3D
+	name = "PylonSign"
+	transform = Transform3D.IDENTITY
+	sub node3D SignFace
+		extends MeshInstance3D
+		name = "SignFace"
+		mesh = BoxMesh(size=Vector3(4, 3, 1))
+		material_override = $default_highway_mat
+		transform = Transform3D(IDENTITY)
+	end
+end

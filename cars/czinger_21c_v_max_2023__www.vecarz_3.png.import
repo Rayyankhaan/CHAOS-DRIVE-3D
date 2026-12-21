@@ -1,0 +1,45 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bpjtg43q7fuoq"
+path.s3tc="res://.godot/imported/czinger_21c_v_max_2023__www.vecarz_3.png-65aff3a42c9ef2cc3b0ebe304b47297c.s3tc.ctex"
+path.etc2="res://.godot/imported/czinger_21c_v_max_2023__www.vecarz_3.png-65aff3a42c9ef2cc3b0ebe304b47297c.etc2.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "09b5d59143effd5efd70b271c2c309e6"
+}
+
+[deps]
+
+source_file="res://cars/czinger_21c_v_max_2023__www.vecarz_3.png"
+dest_files=["res://.godot/imported/czinger_21c_v_max_2023__www.vecarz_3.png-65aff3a42c9ef2cc3b0ebe304b47297c.s3tc.ctex", "res://.godot/imported/czinger_21c_v_max_2023__www.vecarz_3.png-65aff3a42c9ef2cc3b0ebe304b47297c.etc2.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal="res://cars/czinger_21c_v_max_2023__www.vecarz_3.png"
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

@@ -1,0 +1,8 @@
+Industrial Material - Weathered Concrete/Metal
+[node3D IndustrialMaterial]
+albedo_color = Color(0.7, 0.7, 0.7)
+transmission = 0.0
+metal_roughness = 0.5
+anisotropy = 0.0
+fresnel = 0.5
+\end{default}
